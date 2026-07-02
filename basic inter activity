@@ -1,0 +1,24 @@
+// Simple form validation and smooth interactions
+document.addEventListener('DOMContentLoaded', function() {
+  
+  // Mobile menu toggle (if you add one later)
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+      const email = document.getElementById('email').value;
+      if (!email.includes('@')) {
+        e.preventDefault();
+        alert('Please enter a valid email address');
+      }
+    });
+  }
+
+  // Highlight active nav link
+  const currentLocation = location.pathname;
+  const navLinks = document.querySelectorAll('.nav-links a');
+  navLinks.forEach(link => {
+    if (link.getAttribute('href') === currentLocation) {
+      link.classList.add('active');
+    }
+  });
+});
